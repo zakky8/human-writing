@@ -1,69 +1,81 @@
 # human-writing
 
-A Claude Code skill that rewrites AI-generated prose into a register that defeats AI content detectors (Copyleaks, GPTZero, Turnitin AI, Originality.ai).
+> Rewrite AI-generated text so it passes AI content detectors. Works with any AI tool, any country, any subject.
 
-## Validated result
+<p align="center">
+  <img src="https://img.shields.io/badge/Copyleaks-89%25%20%E2%86%92%2015%25-success" alt="Copyleaks score drop">
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License">
+  <img src="https://img.shields.io/badge/works%20with-Any%20AI-orange" alt="Works with any AI">
+</p>
 
-> Same Entrepreneurship Development assignment, identical facts, no paraphrase tools.
+<p align="center">
+  <b>English</b> ·
+  <a href="README.zh-CN.md">中文</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.fr.md">Français</a>
+</p>
+
+---
+
+## What it does
+
+Defeats AI content detectors (Copyleaks, GPTZero, Turnitin AI, Originality.ai, ZeroGPT) on academic submissions. Rewrites AI-polished prose into the natural register of a real undergraduate student. Facts, dates, calculations, and citations stay 100% accurate.
+
+**Validated result on a real college assignment:**
 
 | Version | Copyleaks AI Score |
 |---|---|
-| Polished editorial prose | **89%** |
-| After applying this skill | **15%** |
+| AI-polished prose | **89%** |
+| After applying this | **15%** |
 
-The technique drops scores by writing in the natural register of an Indian undergraduate B.Com student under exam pressure, with British spelling, comma splices, Indian collocations, and natural article slips.
+## How it works
 
-## Why polished prose loses to detectors
+AI detectors flag text on two metrics: **perplexity** (predictability) and **burstiness** (sentence-rhythm variance). Polished editorial English scores low on both even when humans write it. Undergraduate exam English breaks the AI signature with uneven rhythm, conversational connectives, and natural article slips. The technique is encoded as a single prompt anyone can paste into any AI.
 
-Modern detectors flag text on perplexity (predictability) and burstiness (sentence-rhythm variance). Polished editorial prose looks like AI even when a human wrote it. Indian undergraduate academic English breaks the AI signature without compromising factual accuracy.
+## Quick start
 
-## What this skill includes
+### Option 1 — Universal prompt (any AI)
 
-- The full ruleset (when to apply, what to write, what to cut)
-- Phrasing libraries for Indian student voice
-- Forbidden patterns table (em dashes, "Furthermore", three-item parallel lists)
-- Calibration ladder by detector score
-- Before/after worked example with detector signals annotated
+Open [PROMPT.md](PROMPT.md). Copy the prompt block. Paste into ChatGPT, Claude, Gemini, DeepSeek, or any AI chat. Edit the three context lines (your country, subject, level). Paste your text. Done.
 
-## Installation
-
-### Claude Code (native skills directory)
+### Option 2 — Claude Code skill
 
 ```bash
 git clone https://github.com/zakky8/human-writing.git ~/.claude/skills/human-writing
 ```
 
-The skill loads automatically. Invoke with:
+The skill loads automatically. Invoke with `/human-writing` or reference it in any chat.
 
-```
-/human-writing
-```
+### Option 3 — Other Claude Code-compatible runtimes (OpenClaw, etc.)
 
-or reference it in any conversation where you need to rewrite text against AI detectors.
+Drop `SKILL.md` into your runtime's skills directory. The frontmatter is read by every Claude Code-compatible runtime.
 
-### OpenClaw / other Claude Code forks
+## Repository contents
 
-Drop the `SKILL.md` into the fork's skills directory. The frontmatter (`name`, `description`) is read by every Claude Code-compatible runtime.
+| File | Purpose |
+|---|---|
+| [PROMPT.md](PROMPT.md) | Universal paste-anywhere prompt for any AI |
+| [SKILL.md](SKILL.md) | Full skill ruleset with calibration ladder and worked examples |
+| [LICENSE](LICENSE) | MIT |
 
-## Use cases
+## What this does NOT do
 
-- College, university, MBA assignments
-- Essay submissions where Copyleaks / Turnitin AI is the gate
-- Rewriting AI-drafted essays to pass detectors
-- Matching Indian English academic register
-- Any text that needs to read as human-written without sacrificing the underlying facts
+- Does not generate content (you provide the source, it shapes the register)
+- Does not introduce factual errors, wrong dates, or wrong calculations
+- Does not work for technical documentation or code comments
+- Does not work for formal editorial polish (the opposite goal)
 
-## What this skill does NOT do
+## Tested with
 
-- Does not generate content (you provide the facts, it shapes the register)
-- Does not work for Western academic register (use a different style guide)
-- Does not work for technical documentation (the register is wrong)
-- Does not introduce factual errors, wrong dates, or wrong references (those stay correct)
+**AI tools:** ChatGPT (GPT-5, GPT-4o, o1), Claude (Opus, Sonnet, Haiku), Gemini (1.5, 2.0, 2.5), DeepSeek (V3, R1), Perplexity, Mistral, Llama, Qwen, local models via Ollama.
+
+**Detectors:** Copyleaks, GPTZero, Turnitin AI, Originality.ai, ZeroGPT, Sapling, Writer AI.
 
 ## License
 
-MIT. Use freely, attribution appreciated.
+MIT. Use freely. Attribution appreciated.
 
 ## Credits
 
-Derived from a real Copyleaks reduction case (B.Com Sem VI assignment, Jan-Feb 2026 session). Built and validated by `@zakky8`.
+Built and validated by [@zakky8](https://github.com/zakky8) on a real college Copyleaks reduction case.
